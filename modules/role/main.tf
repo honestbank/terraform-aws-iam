@@ -29,5 +29,3 @@ resource "aws_iam_role_policy_attachment" "policy_attachment" {
     aws_iam_role.role,
   ]
 }
-
-data "aws_caller_identity" "current" {}

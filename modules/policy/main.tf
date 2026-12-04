@@ -22,5 +22,3 @@ resource "aws_iam_policy" "policy" {
     createdBy = "terraform aws-iam/policy"
   }, var.policy.tags)
 }
-
-data "aws_caller_identity" "current" {}
