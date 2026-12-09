@@ -6,17 +6,14 @@ terraform {
       source  = "hashicorp/aws"
       version = ">= 4.12.0"
     }
+
+    random = {
+      source  = "hashicorp/random"
+      version = ">= 3.0"
+    }
   }
 }
 
-
-provider "aws" {
-  region = var.aws_region
-  alias  = "target"
-  assume_role {
-    role_arn = var.aws_role_arn
-  }
-}
 
 ###############################################################################
 #
@@ -86,24 +83,6 @@ module "test-user" {
 #
 ###############################################################################
 
-data "aws_iam_policy_document" "example2" {
-  statement {
-    sid = "samplePassRole"
-
-    effect = "Allow"
-
-    actions = [
-      "s3:PutObject",
-      "s3:GetObject",
-      "s3:DeleteObject"
-    ]
-
-    resources = [
-      "arn:aws:s3:::my_bucket/my_object"
-    ]
-  }
-}
-
 data "aws_iam_policy_document" "assume_role_dummy" {
   statement {
     actions = ["sts:AssumeRole"]
@@ -145,13 +124,6 @@ module "test-group2" {
     policies = [module.test-policy2.policy_arn]
   }
 
-}
-
-data "aws_iam_policy" "test_policy2_arn" {
-  arn = module.test-policy2.policy_arn
-  depends_on = [
-    module.test-policy2
-  ]
 }
 
 module "test-user2" {
